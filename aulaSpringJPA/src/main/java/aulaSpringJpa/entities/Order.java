@@ -1,8 +1,6 @@
 package aulaSpringJpa.entities;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import aulaSpringJpa.entities.enums.OrderStatus;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.time.Instant;
@@ -18,9 +16,17 @@ public class Order implements Serializable {
     private Long id;
     private Instant moment;
 
-    public Order(Long id, Instant moment) {
+    private Integer orderStatus;
+
+    @ManyToOne
+    @JoinColumn(name = "client_id")
+    private User client;
+
+    public Order(Long id, Instant moment, OrderStatus orderStatus, User client) {
         this.id = id;
         this.moment = moment;
+       setOrderStatus(orderStatus);
+       this.client = client;
     }
 
     public Long getId() {
@@ -39,6 +45,16 @@ public class Order implements Serializable {
         this.moment = moment;
     }
 
+    public OrderStatus getOrderStatus() {
+        return OrderStatus.valueOf(orderStatus);
+    }
+
+    public void setOrderStatus(OrderStatus orderStatus) {
+        if (orderStatus != null) {
+            this.orderStatus = orderStatus.getCode();
+        }
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -49,5 +65,13 @@ public class Order implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hashCode(id);
+    }
+
+    public User getClient() {
+        return client;
+    }
+
+    public void setClient(User client) {
+        this.client = client;
     }
 }

@@ -1,11 +1,16 @@
 package aulaSpringJpa.entities;
 
+import jakarta.persistence.*;
+
 import java.util.Objects;
 
+@Entity
+@Table(name = "tb_product")
 public class Product {
 
-
-    private Integer id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
     private String description;
     private Double price;
@@ -13,19 +18,19 @@ public class Product {
 
     public Product(){}
 
-    public Product(String imgUrl, Double price, String description, String name, Integer id) {
-        this.imgUrl = imgUrl;
-        this.price = price;
-        this.description = description;
-        this.name = name;
+    public Product(Long id, String name, String description, Double price, String imgUrl) {
         this.id = id;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.imgUrl = imgUrl;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
